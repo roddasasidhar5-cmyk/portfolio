@@ -1,0 +1,213 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ p.name }} · Software Engineer</title>
+  <meta name="description" content="Portfolio of {{ p.name }}: Java, Python, Spring Boot and full-stack web projects.">
+  {% if editing %}<meta name="csrf" content="{{ csrf_token }}">{% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+</head>
+<body class="{% if editing %}editing{% endif %}">
+<div class="progress" id="progress"></div>
+<div class="glow" id="glow"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="nav">
+  <a href="#top" class="logo">SR<span>.</span></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><b></b><b></b></button>
+  <nav id="menu">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+    <a href="#education">Education</a><a href="#contact" class="pill">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hello">Hi, I'm</p>
+      <h1 class="name" data-split data-m="profile" data-id="{{ p.id }}" data-f="name">{{ p.name }}</h1>
+      <p class="role">I build <span id="typed"></span><span class="caret"></span></p>
+      {{ p.roles_list|json_script:"roles-data" }}
+      {% if editing %}
+      <div class="roles-edit">Typing lines, one per line:
+        <div data-m="profile" data-id="{{ p.id }}" data-f="roles" data-multi>{{ p.roles }}</div>
+      </div>
+      {% endif %}
+      <p class="lead" data-m="profile" data-id="{{ p.id }}" data-f="summary">{{ p.summary }}</p>
+      <div class="cta">
+        <a class="btn solid" href="#projects">See my work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+      <div class="socials">
+        <a href="{{ p.github }}" target="_blank" rel="noopener">GitHub</a>
+        <a href="{{ p.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:{{ p.email }}">Email</a>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit o1"><span></span></div>
+      <div class="orbit o2"><span></span></div>
+      <div class="code">
+        <div class="dots"><i></i><i></i><i></i><em>Sasidhar.java</em></div>
+        <pre><code><span class="l" style="--i:0"><b class="k">public class</b> <b class="c">Sasidhar</b> {</span>
+<span class="l" style="--i:1">  String role  = <b class="s">"Software Engineer"</b>;</span>
+<span class="l" style="--i:2">  String[] stack = {</span>
+<span class="l" style="--i:3">    <b class="s">"Java"</b>, <b class="s">"Spring Boot"</b>,</span>
+<span class="l" style="--i:4">    <b class="s">"Python"</b>, <b class="s">"PostgreSQL"</b></span>
+<span class="l" style="--i:5">  };</span>
+<span class="l" style="--i:6">  <b class="k">boolean</b> openToWork = <b class="k">true</b>;</span>
+<span class="l" style="--i:7">}</span></code></pre>
+      </div>
+    </div>
+    <a href="#about" class="scroll" aria-label="Scroll down"><i></i></a>
+  </section>
+
+  <section id="about" class="sec">
+    <h2 class="reveal">A student engineer who ships</h2>
+    <div class="about-grid">
+      <p class="reveal big" data-m="profile" data-id="{{ p.id }}" data-f="about">{{ p.about }}</p>
+      <div class="stats">
+        <div class="stat reveal"><b data-count="8.75" data-dec="2">0</b><span>B.Tech GPA</span></div>
+        <div class="stat reveal"><b data-count="2">0</b><span>full-stack projects</span></div>
+        <div class="stat reveal"><b data-count="2">0</b><span>certifications</span></div>
+        <div class="stat reveal"><b data-count="2028">0</b><span>graduating</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="sec">
+    <h2 class="reveal">What I work with</h2>
+    <div class="marquee reveal" aria-hidden="true">
+      <div class="track">{% for s in all_skills %}<span>{{ s.name }}</span>{% endfor %}{% for s in all_skills %}<span>{{ s.name }}</span>{% endfor %}</div>
+      <div class="track rev">{% for s in all_skills reversed %}<span>{{ s.name }}</span>{% endfor %}{% for s in all_skills reversed %}<span>{{ s.name }}</span>{% endfor %}</div>
+    </div>
+    <div class="skill-grid">
+      {% for cat, items in skills %}
+      <div class="skill-card reveal" style="--d:{{ forloop.counter0 }}">
+        <h3 data-m="category" data-id="{{ cat }}" data-f="category">{{ cat }}</h3>
+        <ul>
+          {% for s in items %}
+          <li><span data-m="skill" data-id="{{ s.id }}" data-f="name">{{ s.name }}</span>
+            {% if editing %}<button type="button" class="del inline" data-del="skill" data-id="{{ s.id }}" title="Remove skill">×</button>{% endif %}</li>
+          {% endfor %}
+          {% if editing %}<li><button type="button" class="add-btn" data-add="skill" data-category="{{ cat }}">+ Add skill</button></li>{% endif %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+    {% if editing %}<button type="button" class="add-btn wide" data-add="skill" data-category="New category">+ Add skill group</button>{% endif %}
+  </section>
+
+  <section id="projects" class="sec">
+    <h2 class="reveal">Things I've built</h2>
+    <div class="proj-grid">
+      {% for pr in projects %}
+      <article class="proj tilt reveal" style="--d:{{ forloop.counter0 }}">
+        <div class="shine"></div>
+        {% if editing %}<button type="button" class="del" data-del="project" data-id="{{ pr.id }}" title="Delete project">×</button>{% endif %}
+        <h3 data-m="project" data-id="{{ pr.id }}" data-f="title">{{ pr.title }}</h3>
+        <p class="tag" data-m="project" data-id="{{ pr.id }}" data-f="tagline">{{ pr.tagline }}</p>
+        {% if editing %}
+        <div class="ed-block" data-m="project" data-id="{{ pr.id }}" data-f="bullets" data-multi>{{ pr.bullets }}</div>
+        <p class="hint">Bullets: one per line</p>
+        <div class="ed-block" data-m="project" data-id="{{ pr.id }}" data-f="tech">{{ pr.tech }}</div>
+        <p class="hint">Technologies: separated by commas</p>
+        <p class="hint">Link: <span data-m="project" data-id="{{ pr.id }}" data-f="link">{{ pr.link }}</span></p>
+        {% else %}
+        <ul>{% for b in pr.bullet_list %}<li>{{ b }}</li>{% endfor %}</ul>
+        <div class="chips">{% for t in pr.tech_list %}<span>{{ t }}</span>{% endfor %}</div>
+        {% if pr.link %}<a class="more" href="{{ pr.link }}" target="_blank" rel="noopener">View on GitHub</a>{% endif %}
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    {% if editing %}<button type="button" class="add-btn wide" data-add="project">+ Add project</button>{% endif %}
+  </section>
+
+  <section id="education" class="sec">
+    <h2 class="reveal">Education &amp; certifications</h2>
+    <div class="two">
+      <div>
+        <div class="timeline" id="timeline">
+          <div class="line"><i id="line"></i></div>
+          {% for e in education %}
+          <div class="t-item reveal">
+            <span class="node"></span>
+            {% if editing %}<button type="button" class="del inline" data-del="education" data-id="{{ e.id }}" title="Delete">×</button>{% endif %}
+            <h3 data-m="education" data-id="{{ e.id }}" data-f="degree">{{ e.degree }}</h3>
+            <p data-m="education" data-id="{{ e.id }}" data-f="institution">{{ e.institution }}</p>
+            <small><span data-m="education" data-id="{{ e.id }}" data-f="period">{{ e.period }}</span> · <span data-m="education" data-id="{{ e.id }}" data-f="score">{{ e.score }}</span></small>
+          </div>
+          {% endfor %}
+        </div>
+        {% if editing %}<button type="button" class="add-btn" data-add="education">+ Add education</button>{% endif %}
+      </div>
+      <div class="certs">
+        {% for c in certs %}
+        <div class="cert tilt reveal" style="--d:{{ forloop.counter0 }}">
+          {% if editing %}<button type="button" class="del" data-del="cert" data-id="{{ c.id }}" title="Delete certification">×</button>{% endif %}
+          <small><span data-m="cert" data-id="{{ c.id }}" data-f="issuer">{{ c.issuer }}</span> · <span data-m="cert" data-id="{{ c.id }}" data-f="year">{{ c.year }}</span></small>
+          <h3 data-m="cert" data-id="{{ c.id }}" data-f="title">{{ c.title }}</h3>
+          <p data-m="cert" data-id="{{ c.id }}" data-f="description">{{ c.description }}</p>
+        </div>
+        {% endfor %}
+        {% if editing %}<button type="button" class="add-btn" data-add="cert">+ Add certification</button>{% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="sec contact">
+    <h2 class="reveal">Let's build something</h2>
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="big">I'm looking for an entry-level Software Engineer role. Send a note and I'll reply.</p>
+        <ul class="info">
+          {% if editing %}
+          <li>Email: <span data-m="profile" data-id="{{ p.id }}" data-f="email">{{ p.email }}</span></li>
+          <li>Phone: <span data-m="profile" data-id="{{ p.id }}" data-f="phone">{{ p.phone }}</span></li>
+          <li>Location: <span data-m="profile" data-id="{{ p.id }}" data-f="location">{{ p.location }}</span></li>
+          <li>GitHub: <span data-m="profile" data-id="{{ p.id }}" data-f="github">{{ p.github }}</span></li>
+          <li>LinkedIn: <span data-m="profile" data-id="{{ p.id }}" data-f="linkedin">{{ p.linkedin }}</span></li>
+          {% else %}
+          <li><a href="mailto:{{ p.email }}">{{ p.email }}</a></li>
+          <li><a href="tel:{{ p.phone|cut:' ' }}">{{ p.phone }}</a></li>
+          <li>{{ p.location }}</li>
+          {% endif %}
+        </ul>
+      </div>
+      <form id="contact-form" class="form reveal" method="post" action="{% url 'contact' %}">
+        {% csrf_token %}
+        <label><span>Name</span><input name="name" required maxlength="100" autocomplete="name"></label>
+        <label><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+        <label><span>Message</span><textarea name="message" rows="4" required maxlength="2000"></textarea></label>
+        <button class="btn solid" type="submit">Send message</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">© {% now "Y" %} {{ p.name }}. Built with Django.</footer>
+
+{% if editing %}
+<div class="editbar" id="editbar" data-save="{% url 'api_save' %}" data-add-url="{% url 'api_add' %}" data-del-url="{% url 'api_delete' %}">
+  <span class="dirty" id="dirty"></span>
+  <span id="editmsg">Editing mode: click any text to change it</span>
+  <button type="button" id="save">Save changes</button>
+  <a href="?preview=1">Preview</a>
+  <a href="/admin/portfolio/contactmessage/">Messages</a>
+  <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="plain">Log out</button></form>
+</div>
+{% elif preview %}
+<a class="backedit" href="{% url 'home' %}">Back to editing</a>
+{% endif %}
+
+<script src="{% static 'portfolio/js/main.js' %}"></script>
+{% if editing %}<script src="{% static 'portfolio/js/edit.js' %}"></script>{% endif %}
+</body>
+</html>

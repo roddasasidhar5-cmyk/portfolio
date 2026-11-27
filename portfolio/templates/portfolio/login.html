@@ -1,0 +1,27 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Portfolio editor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+</head>
+<body class="login-body">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<main class="login-wrap">
+  <form method="post" class="login-card">
+    {% csrf_token %}
+    <div class="lock" aria-hidden="true"><i></i></div>
+    <h1>Welcome back</h1>
+    <p class="sub">Sign in to edit your portfolio.</p>
+    {% if form.errors %}<p class="err">That username or password is not right, or the account cannot edit the portfolio.</p>{% endif %}
+    <label><span>Username</span><input name="username" required autofocus autocomplete="username"></label>
+    <label><span>Password</span><input name="password" type="password" required autocomplete="current-password"></label>
+    <input type="hidden" name="next" value="{{ next|default:'/' }}">
+    <button class="btn solid" type="submit">Open my portfolio</button>
+    <a class="back" href="/">View the public site</a>
+  </form>
+</main>
+</body>
+</html>
